@@ -45,6 +45,13 @@ input:focus,textarea:focus,select:focus,button:focus-visible{outline:3px solid v
 .themes button{width:44px;height:44px;border-radius:50%;border:3px solid transparent;cursor:pointer}
 .themes button[aria-pressed=true]{border-color:var(--ink)}
 .small{font-size:14px;color:var(--muted)}
+.adj{margin-top:10px;padding:12px;border:1px dashed var(--line);border-radius:12px}
+.adj label{margin:10px 0 2px;font-weight:600}
+.adj input[type=range]{width:100%;height:32px;accent-color:var(--acc)}
+.shapes{display:flex;gap:8px;flex-wrap:wrap}
+.shapes button,.mini{font:inherit;font-size:15px;min-height:44px;padding:6px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.shapes button[aria-pressed=true]{border-color:var(--acc);background:var(--acc);color:#fff}
+.mini{margin-top:10px}
 </style>
 <header>
   <h1>🎂 જન્મદિવસ શુભેચ્છા કાર્ડ</h1>
@@ -83,6 +90,18 @@ input:focus,textarea:focus,select:focus,button:focus-visible{outline:3px solid v
   </div>
   <label for="sphoto">વિદ્યાર્થીનો ફોટો</label>
   <div class="file"><input type="file" id="sphoto" accept="image/*"></div>
+  <div id="adj" class="adj">
+    <div class="shapes" role="radiogroup" aria-label="ફોટાનો આકાર">
+      <button type="button" data-shape="soft">🌫️ ઝાંખી કિનારી</button>
+      <button type="button" data-shape="round">⭕ ગોળ</button>
+      <button type="button" data-shape="box">⬜ ચોરસ</button>
+    </div>
+    <label for="zoom">🔍 ઝૂમ</label><input type="range" id="zoom" min="100" max="300" value="100">
+    <label for="px">↔️ ડાબે / જમણે</label><input type="range" id="px" min="-100" max="100" value="0">
+    <label for="py">↕️ ઉપર / નીચે</label><input type="range" id="py" min="-100" max="100" value="0">
+    <button type="button" class="mini" id="adjReset">↺ ફોટો મૂળ સ્થિતિમાં</button>
+    <p class="small" style="margin:6px 0 0">કોમ્પ્યુટર પર પ્રિવ્યૂમાં ફોટાને માઉસથી ખેંચીને પણ ગોઠવી શકાય છે.</p>
+  </div>
   <label for="msg">શુભેચ્છા સંદેશ</label>
   <textarea id="msg">તમારો આ જન્મદિવસ ખુશીઓથી ભરેલો રહે. તમે ખૂબ ભણો, આગળ વધો અને માતા-પિતા તથા શાળાનું નામ રોશન કરો. ભગવાન તમને તંદુરસ્ત અને સુખી જીવન આપે.</textarea>
 
@@ -138,6 +157,21 @@ const THEMES = [
 ];
 let theme = 0;
 const imgs = {s:null, t:null};
+const adj = {shape:'soft', zoom:1, px:0, py:0};
+try { const sh = localStorage.getItem('bday-shape'); if (sh) adj.shape = sh; } catch(e) {}
+function syncShape() {
+  document.querySelectorAll('.shapes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.shape === adj.shape));
+}
+document.querySelector('.shapes').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  adj.shape = b.dataset.shape; syncShape();
+  try { localStorage.setItem('bday-shape', adj.shape); } catch(e) {}
+  draw();
+});
+[['zoom', v => adj.zoom = v/100], ['px', v => adj.px = v/100], ['py', v => adj.py = v/100]].forEach(([id, f]) =>
+  $(id).addEventListener('input', () => { f(+$(id).value); draw(); }));
+function resetAdj() { adj.zoom = 1; adj.px = 0; adj.py = 0; $('zoom').value = 100; $('px').value = 0; $('py').value = 0; }
+$('adjReset').addEventListener('click', () => { resetAdj(); draw(); });
 
 // ---- લાઇસન્સ ----
 const OWNER = window.APP_OWNER, SALT = window.APP_SALT;
@@ -244,6 +278,7 @@ function onFile(input, key) {
   });
 }
 onFile($('sphoto'), 's');
+$('sphoto').addEventListener('change', resetAdj);
 onFile($('tphoto'), 't');
 
 // ---- મદદરૂપ ફંક્શન ----
@@ -294,6 +329,47 @@ function photoCircle(im, cx, cy, r, ring, acc, label) {
   }
   ctx.restore();
 }
+function photoBox() {
+  if (adj.shape === 'round') return {x: 540-242, y: 352, w: 484, h: 484};
+  if (adj.shape === 'box') return {x: 180, y: 356, w: 720, h: 478};
+  return {x: 140, y: 330, w: 800, h: 520};
+}
+function drawCover(c, im, w, h) {
+  const s = Math.max(w / im.width, h / im.height) * adj.zoom;
+  const dw = im.width * s, dh = im.height * s;
+  c.drawImage(im, (w - dw)/2 - adj.px * (dw - w)/2, (h - dh)/2 - adj.py * (dh - h)/2, dw, dh);
+}
+function studentPhoto(acc) {
+  const im = imgs.s, b = photoBox();
+  const empty = (x, y, w, h) => {
+    ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.fill();
+    ctx.fillStyle = '#888'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = `600 52px ${FONT}`; ctx.fillText('વિદ્યાર્થીનો ફોટો', x + w/2, y + h/2);
+    ctx.textBaseline = 'alphabetic';
+  };
+  if (adj.shape === 'soft') {
+    if (!im) { rr(b.x+40, b.y+30, b.w-80, b.h-60, 40); empty(b.x, b.y, b.w, b.h); return; }
+    const oc = document.createElement('canvas'); oc.width = b.w; oc.height = b.h;
+    const o = oc.getContext('2d'); drawCover(o, im, b.w, b.h);
+    o.globalCompositeOperation = 'destination-in';
+    const F = 90;
+    [[0,0,F,0],[b.w,0,b.w-F,0],[0,0,0,F],[0,b.h,0,b.h-F]].forEach(([x0,y0,x1,y1]) => {
+      const g = o.createLinearGradient(x0,y0,x1,y1);
+      g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(1,'rgba(0,0,0,1)');
+      o.fillStyle = g; o.fillRect(0, 0, b.w, b.h);
+    });
+    ctx.drawImage(oc, b.x, b.y);
+    return;
+  }
+  const path = () => adj.shape === 'round'
+    ? (ctx.beginPath(), ctx.arc(b.x + b.w/2, b.y + b.h/2, b.w/2, 0, Math.PI*2))
+    : rr(b.x, b.y, b.w, b.h, 36);
+  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.28)'; ctx.shadowBlur = 26;
+  ctx.lineWidth = 30; ctx.strokeStyle = acc; path(); ctx.stroke(); ctx.restore();
+  ctx.lineWidth = 16; ctx.strokeStyle = '#fff'; path(); ctx.stroke();
+  if (!im) { path(); empty(b.x, b.y, b.w, b.h); return; }
+  ctx.save(); path(); ctx.clip(); ctx.translate(b.x, b.y); drawCover(ctx, im, b.w, b.h); ctx.restore();
+}
 function balloon(x, y, c, s) {
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
   ctx.strokeStyle = 'rgba(0,0,0,.35)'; ctx.lineWidth = 2;
@@ -324,8 +400,8 @@ function draw() {
     ctx.beginPath(); ctx.arc(rnd()*W, rnd()*H, 4 + rnd()*7, 0, Math.PI*2); ctx.fill();
   }
   ctx.globalAlpha = 1;
-  balloon(95, 420, '#ff595e', 1); balloon(170, 520, '#ffca3a', .8);
-  balloon(985, 420, '#1982c4', 1); balloon(905, 520, '#8ac926', .8);
+  balloon(70, 430, '#ff595e', .8); balloon(70, 640, '#ffca3a', .65);
+  balloon(1010, 430, '#1982c4', .8); balloon(1010, 640, '#8ac926', .65);
 
   ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
 
@@ -339,6 +415,8 @@ function draw() {
   const ad = wrap(v('address') || 'શાળાનું સરનામું', W-160).slice(0, 2);
   ad.forEach((l, i) => ctx.fillText(l, W/2, 178 + i*38));
 
+  studentPhoto(acc);
+
   // શીર્ષક
   ctx.save();
   ctx.font = `700 66px ${FONT}`;
@@ -348,29 +426,28 @@ function draw() {
   ctx.restore();
 
   // વિદ્યાર્થી ફોટો
-  photoCircle(imgs.s, W/2, 545, 165, 12, acc, 'વિદ્યાર્થીનો ફોટો');
 
   // વિદ્યાર્થી નામ
   fitText(v('student') || 'વિદ્યાર્થીનું નામ', W-160, 64, 700, 36);
   ctx.save(); ctx.lineWidth = 8; ctx.strokeStyle = '#fff'; ctx.lineJoin = 'round';
-  ctx.strokeText(v('student') || 'વિદ્યાર્થીનું નામ', W/2, 800);
-  ctx.fillStyle = '#222'; ctx.fillText(v('student') || 'વિદ્યાર્થીનું નામ', W/2, 800);
+  ctx.strokeText(v('student') || 'વિદ્યાર્થીનું નામ', W/2, 912);
+  ctx.fillStyle = '#222'; ctx.fillText(v('student') || 'વિદ્યાર્થીનું નામ', W/2, 912);
   ctx.restore();
   const info = [v('std') && 'ધોરણ: ' + guDigits(v('std')), v('dob') && 'જન્મ તારીખ: ' + fmtDate(v('dob'))].filter(Boolean).join('   |   ');
   if (info) {
     ctx.font = `600 32px ${FONT}`;
     const w = ctx.measureText(info).width + 50;
-    rr(W/2 - w/2, 818, w, 50, 25); ctx.fillStyle = acc; ctx.fill();
-    ctx.fillStyle = '#fff'; ctx.fillText(info, W/2, 854);
+    rr(W/2 - w/2, 928, w, 50, 25); ctx.fillStyle = acc; ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.fillText(info, W/2, 964);
   }
 
   // સંદેશ
-  rr(70, 888, W-140, 232, 26); ctx.fillStyle = 'rgba(255,255,255,.88)'; ctx.fill();
+  rr(70, 990, W-140, 142, 26); ctx.fillStyle = 'rgba(255,255,255,.88)'; ctx.fill();
   let fs = 36, lines;
   do { ctx.font = `400 ${fs}px ${FONT}`; lines = wrap(v('msg'), W-200); fs -= 2; }
-  while (lines.length * fs * 1.45 > 200 && fs > 22);
+  while (lines.length * fs * 1.45 > 128 && fs > 22);
   fs += 2;
-  const lh = fs * 1.45, top = 888 + (232 - lines.length*lh)/2 + fs;
+  const lh = fs * 1.45, top = 990 + (142 - lines.length*lh)/2 + fs*.85;
   ctx.fillStyle = '#333';
   lines.forEach((l, i) => ctx.fillText(l, W/2, top + i*lh));
 
@@ -395,6 +472,33 @@ function draw() {
     ctx.fillText(`ડેમો વર્ઝન · પૂરી એપ માટે: ${OWNER.name} (${OWNER.phone})`, W/2, 1340);
   }
 }
+
+// ---- માઉસથી ફોટો ખસેડો ----
+{
+  let drag = null;
+  cv.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || !imgs.s) return;
+    const r = cv.getBoundingClientRect(), k = W / r.width, b = photoBox();
+    const x = (e.clientX - r.left) * k, y = (e.clientY - r.top) * k;
+    if (x < b.x || x > b.x + b.w || y < b.y || y > b.y + b.h) return;
+    drag = {x: e.clientX, y: e.clientY, px: adj.px, py: adj.py, k};
+    cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing';
+  });
+  cv.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const im = imgs.s, b = photoBox();
+    const s = Math.max(b.w / im.width, b.h / im.height) * adj.zoom;
+    const mx = Math.max(1, (im.width * s - b.w) / 2), my = Math.max(1, (im.height * s - b.h) / 2);
+    const cl = v => Math.max(-1, Math.min(1, v));
+    adj.px = cl(drag.px - (e.clientX - drag.x) * drag.k / mx);
+    adj.py = cl(drag.py - (e.clientY - drag.y) * drag.k / my);
+    $('px').value = Math.round(adj.px * 100); $('py').value = Math.round(adj.py * 100);
+    draw();
+  });
+  const end = () => { drag = null; cv.style.cursor = ''; };
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+}
+syncShape();
 
 // ---- ઇનપુટ બદલાય ત્યારે ----
 ['school','address','student','std','dob','msg','teacher','desig'].forEach(id =>
@@ -435,7 +539,7 @@ $('shareBtn').addEventListener('click', async () => {
 });
 $('nextBtn').addEventListener('click', () => {
   ['student','std','dob'].forEach(id => $(id).value = '');
-  $('sphoto').value = ''; imgs.s = null;
+  $('sphoto').value = ''; imgs.s = null; resetAdj();
   draw(); note('નવા વિદ્યાર્થીની વિગત ભરો. શાળા અને શિક્ષકની વિગત એ જ રહેશે.');
   $('student').focus();
 });
