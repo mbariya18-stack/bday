@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>રજા રિપોર્ટ</title>
+<script>
+/* ===================== ફક્ત આ ભાગ બદલો (index.html જેવો જ) ===================== */
+window.APP_OWNER = { name: 'ડૉ. એમ. આર. બારીયા', phone: '919624900996' };
+window.APP_SALT = 'duZgOfdUgIaNG4WGrr5CbGZA';
+/* ============================================================ */
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+body{margin:0;font-family:"Noto Sans Gujarati",Shruti,sans-serif;background:#eef1f8;color:#16213a}
+*{box-sizing:border-box;min-width:0}
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap;background:#14231c;padding:8px 12px}
+nav.tabs a{color:#fff;text-decoration:none;padding:9px 14px;border-radius:8px;font-weight:700;background:rgba(255,255,255,.12)}
+nav.tabs a.on{background:#fff;color:#1d3f8f}
+header{background:#1d3f8f;color:#fff;padding:14px;font-size:20px;font-weight:700}
+main{padding:12px;max-width:1200px;margin:auto;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1000px){main{grid-template-columns:minmax(0,420px) minmax(0,1fr)}}
+.box{background:#fff;border:1px solid #c9d3ea;border-radius:10px;padding:14px}
+h3{margin:14px 0 6px;color:#1d3f8f;font-size:17px}h3:first-child{margin-top:0}
+label{display:block;font-size:14px;font-weight:700;margin-top:8px}
+input,select{display:block;width:100%;padding:9px;margin-top:3px;font:inherit;font-size:16px;border:1px solid #9fb0d6;border-radius:6px;background:#fff;color:#16213a}
+input:focus,select:focus,button:focus-visible{outline:3px solid #1d3f8f;outline-offset:1px}
+input.locked{background:#e8edf8}
+.row{display:grid;gap:8px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.row3{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+table.calc{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+table.calc th,table.calc td{border:1px solid #c9d3ea;padding:4px;text-align:center}
+table.calc th{background:#e8edf8;font-size:13px}
+table.calc input{padding:6px;text-align:center;margin:0}
+.b{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+button{font:inherit;font-weight:700;padding:11px 16px;border:0;border-radius:8px;background:#1d3f8f;color:#fff;cursor:pointer;min-height:44px}
+button.g{background:#25d366;color:#0b3d1f}button.o{background:transparent;color:#1d3f8f;border:2px solid #1d3f8f}
+.small{font-size:13px;color:#5a6787}
+#msg{font-weight:700;color:#1d3f8f;min-height:1.3em}
+#banner{max-width:1200px;margin:10px auto 0;padding:10px 14px;border-radius:8px;font-weight:700;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#banner.lic{background:#e3f6e8;color:#1b5e2b}#banner.demo{background:#fff3cd;color:#6b4e00}
+#banner a{background:#25d366;color:#0b3d1f;text-decoration:none;padding:9px 14px;border-radius:8px}
+#expired{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;padding:20px;z-index:9}
+#expired div{background:#fff;border-radius:12px;padding:24px;max-width:420px;text-align:center}
+#expired a{display:inline-block;margin-top:12px;background:#25d366;color:#0b3d1f;text-decoration:none;padding:12px 18px;border-radius:8px;font-weight:700}
+#wrap{overflow:auto;background:#cfd6e6;padding:10px;border-radius:10px}
+/* ---- A4 પાનું ---- */
+.page{width:794px;height:1123px;margin:auto;background:#fff;color:#000;padding:70px 78px 50px;position:relative;font-size:15px;line-height:1.8;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page p{margin:0}
+.page .ind{text-indent:48px}
+.page .v{font-weight:700;padding:0 3px}
+.page .dot{display:inline-block;border-bottom:1.5px dotted #000;min-width:90px;height:1em;vertical-align:baseline}
+.page .r{text-align:right}.page .c{text-align:center}
+.page .sigblk{margin-left:auto;width:300px;text-align:center}
+.page table{width:100%;border-collapse:collapse;margin:6px 0 12px;font-size:14px;line-height:1.4}
+.page th,.page td{border:1px solid #000;padding:5px 6px;text-align:center}
+.page td:first-child{text-align:left}
+.page .wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:190px;font-weight:700;color:rgba(0,0,0,.08);transform:rotate(-35deg);pointer-events:none}
+.page .credit{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:10px;color:#777;line-height:1.2}
+@media print{@page{size:A4 portrait;margin:0}body{background:#fff}nav.tabs,header,#banner,.box.form,.no{display:none!important}main{display:block;padding:0;max-width:none}#wrap{padding:0;background:#fff;overflow:visible}.page{margin:0}}
+</style>
+<style>.cstrip{background:#eef3ff;border:1px solid #c9d6f2;color:#16213a;border-radius:10px;padding:10px 12px;margin:0 0 12px;font-size:15px;line-height:1.5}.cstrip a{color:#1d3f8f;font-weight:700;white-space:nowrap}</style>
+</head>
+<body>
+<nav class="tabs"><a href="./">🏠 મારી વિગત</a><a href="janmadivas.html">🎂 જન્મદિવસ કાર્ડ</a><a href="aayojan.html">📅 વાર્ષિક આયોજન</a><a class="on" href="rajaa.html">📝 રજા રિપોર્ટ</a></nav>
+<header>📝 રજા રિપોર્ટ (રજા મંજૂરી અરજી)</header>
+<div style="padding:0 12px"><div id="banner"></div></div>
+<div id="expired" role="dialog" aria-modal="true"><div>
+  <h2>⏳ એપની માન્યતા પૂરી થઈ છે</h2><p id="expText"></p>
+  <a id="renewLink" href="#" target="_blank" rel="noopener">📲 રિન્યૂ માટે WhatsApp કરો</a>
+</div></div>
+
+<main>
+<div class="box form">
+  <h3 class="cf">🏫 શાળા</h3>
+  <label>શાળાનું નામ<input id="school" placeholder="દા.ત. ખડિયા પે સેન્ટર શાળા"></label>
+  <div class="row">
+    <label>તાલુકો<input id="taluka"></label>
+    <label>જિલ્લો<input id="jilla"></label>
+  </div>
+
+  <h3 class="cf">👩‍🏫 રજા માંગનાર શિક્ષક</h3>
+  <div class="row">
+    <label>શિક્ષકનું નામ<input id="name"></label>
+    <label>હોદ્દો<input id="post" placeholder="દા.ત. મદદનીશ શિક્ષક"></label>
+  </div>
+
+  <h3 style="margin-top:0">📅 રજાની વિગત</h3>
+  <div class="row">
+    <label>રજાનો પ્રકાર<select id="type"><option>પરચુરણ રજા</option><option>મરજિયાત રજા</option><option>વળતર રજા</option></select></label>
+    <label>કારણ<input id="reason" placeholder="દા.ત. અંગત કામ"></label>
+  </div>
+  <div class="row3">
+    <label>તારીખથી<input type="date" id="d1"></label>
+    <label>તારીખ સુધી<input type="date" id="d2"></label>
+    <label>કુલ દિવસ<input type="number" id="days" min="0" step="0.5"></label>
+  </div>
+  <p class="small">બંને તારીખ ભરતાં દિવસ આપોઆપ ગણાય છે. અડધી રજા હોય તો 0.5 લખો.</p>
+
+  <h3>📊 રજાનો હિસાબ</h3>
+  <table class="calc">
+    <thead><tr><th>રજા</th><th>કુલ મળવાપાત્ર</th><th>અગાઉ ભોગવેલ</th><th>બાકી</th><th>હાલ માંગેલ</th><th>પછી બાકી</th></tr></thead>
+    <tbody id="calc"></tbody>
+  </table>
+  <p class="small">"અગાઉ ભોગવેલ" આ ફોનમાં યાદ રહે છે. રજા મંજૂર થયા પછી નીચેનું બટન દબાવશો તો આ રજા હિસાબમાં ઉમેરાઈ જશે.</p>
+  <button type="button" class="o" id="addUsed">➕ આ રજા "અગાઉ ભોગવેલ"માં ઉમેરો</button>
+
+  <h3>🤝 ચાર્જ સંભાળનાર</h3>
+  <div class="row">
+    <label>શિક્ષકનું નામ<input id="charge"></label>
+    <label>તેમનો હોદ્દો<input id="chargePost"></label>
+  </div>
+
+  <h3>✍️ અરજી</h3>
+  <div class="row">
+    <label>અરજીની તારીખ<input type="date" id="adate"></label>
+    <label>સ્થળ<input id="place"></label>
+  </div>
+
+  <div class="b no">
+    <button id="dl">⬇️ PDF ડાઉનલોડ</button>
+    <button id="sh" class="g">📤 WhatsApp પર શેર</button>
+    <button id="pr" class="o">🖨️ પ્રિન્ટ</button>
+  </div>
+  <p id="msg" role="status"></p>
+</div>
+
+<div><div id="wrap"></div></div>
+</main>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+
+// ---- લાઇસન્સ (બાકીની એપ સાથે સરખું) ----
+const OWNER = window.APP_OWNER, SALT = window.APP_SALT;
+function sig(p){let a=0x811c9dc5,b=0x1234567;const s=SALT+'|'+p;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,16777619)>>>0;b=Math.imul(b^c,2246822519)>>>0;b=(b^(b>>>13))>>>0}return a.toString(36)+b.toString(36)}
+function decode(code){try{const [p,k]=code.split('.');if(!p||sig(p)!==k)return null;const bin=atob(p.replace(/-/g,'+').replace(/_/g,'/'));return JSON.parse(new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0))))}catch(e){return null}}
+const ymd = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+let lic = null;
+{ const m = location.hash.match(/s=([\w.-]+)/); let code = m && m[1];
+  if (code && decode(code)) { try { localStorage.setItem('bday-lic', code); } catch(e) {} }
+  else { try { code = localStorage.getItem('bday-lic'); } catch(e) { code = null; } }
+  lic = code ? decode(code) : null; }
+const DEMO = !lic;
+const waOwner = msg => `https://wa.me/${OWNER.phone}?text=${encodeURIComponent(msg)}`;
+const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+{ const b = $('banner');
+  if (lic) {
+    b.className = 'lic';
+    b.innerHTML = `<span>✅ ${esc(lic.s)} માટે લાઇસન્સ${lic.e ? ' · માન્યતા: ' + esc(lic.e.split('-').reverse().join('/')) + ' સુધી' : ''}</span>`;
+    if (lic.e && ymd(new Date()) > lic.e) {
+      $('expText').textContent = `${lic.s} માટેની આ એપ ${lic.e.split('-').reverse().join('/')} સુધી માન્ય હતી. ફરી ચાલુ કરવા માટે સંપર્ક કરો.`;
+      $('renewLink').href = waOwner(`નમસ્તે, ${lic.s} માટેની એપ રિન્યૂ કરવી છે.`);
+      $('expired').style.display = 'flex';
+    }
+  } else {
+    b.className = 'demo';
+    b.innerHTML = `<span>આ ડેમો વર્ઝન છે, રિપોર્ટ પર DEMO લખાશે. તમારી શાળાના નામ સાથેની પૂરી એપ માટે સંપર્ક કરો.</span><a href="${waOwner('નમસ્તે, મારે રજા રિપોર્ટ, વાર્ષિક આયોજન અને જન્મદિવસ એપ મારી શાળા માટે જોઈએ છે.')}" target="_blank" rel="noopener">📲 પૂરી એપ મેળવો</a>`;
+  }
+}
+
+// ---- સાચવેલી વિગત ----
+const FIELDS = ['school','taluka','jilla','name','post','type','reason','d1','d2','days','charge','chargePost','adate','place'];
+const KEEP = ['school','taluka','jilla','name','post','charge','chargePost','place'];
+let st = {};
+try { st = JSON.parse(localStorage.getItem('rajaa') || '{}'); } catch(e) {}
+st.bal = st.bal || {'પરચુરણ રજા': {t: 12, u: 0}, 'મરજિયાત રજા': {t: 2, u: 0}, 'વળતર રજા': {t: '', u: 0}};
+const save = () => { try { localStorage.setItem('rajaa', JSON.stringify(st)); } catch(e) {} };
+KEEP.forEach(k => { if (st[k]) $(k).value = st[k]; });
+$('adate').value = ymd(new Date());
+if (lic) [['school', lic.s], ['name', lic.t], ['post', lic.d]].forEach(([id, v]) => {
+  if (v) { $(id).value = v; $(id).readOnly = true; $(id).classList.add('locked'); }
+});
+// ---- 🏠 મારી વિગત (એક જ જગ્યાએથી) ----
+{
+const C = (() => { try { return JSON.parse(localStorage.getItem('common') || '{}') || {}; } catch(e) { return {}; } })();
+const e = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+[['school','school'],['taluka','taluka'],['jilla','jilla'],['name','teacher'],['post','desig'],['place','place']].forEach(([id, k]) => {
+  const el = document.getElementById(id); if (!el) return;
+  if (C[k]) el.value = C[k];
+  el.readOnly = true;
+  const lab = el.closest('label');
+  if (lab) lab.style.display = 'none';
+  else { el.style.display = 'none'; const l = document.querySelector(`label[for="${id}"]`); if (l) l.style.display = 'none'; }
+});
+document.querySelectorAll('.cf').forEach(x => x.style.display = 'none');
+
+const s = document.createElement('div'); s.className = 'cstrip';
+s.innerHTML = C.school
+  ? `🏫 <b>${e(C.school)}</b>${C.teacher ? ' · 👩‍🏫 ' + e(C.teacher) : ''}${C.desig ? ' (' + e(C.desig) + ')' : ''} &nbsp;<a href="./">✏️ વિગત બદલો</a>`
+  : `⚠️ પહેલાં <a href="./">🏠 મારી વિગત</a>માં શાળા અને શિક્ષકની વિગત ભરો, પછી અહીં બધું આપોઆપ આવશે.`;
+document.querySelector('.box.form').prepend(s);
+}
+
+
+const TYPES = ['પરચુરણ રજા', 'મરજિયાત રજા', 'વળતર રજા'];
+const gu = s => String(s).replace(/[0-9]/g, d => '૦૧૨૩૪૫૬૭૮૯'[d]);
+const num = v => v === '' || v == null || isNaN(+v) ? null : +v;
+const dmy = s => s ? gu(s.split('-').reverse().join('/')) : '';
+
+function calcRows() {
+  const asked = +$('days').value || 0, type = $('type').value;
+  return TYPES.map(t => {
+    const b = st.bal[t], tot = num(b.t), used = num(b.u) || 0;
+    const left = tot == null ? null : tot - used;
+    const now = t === type && asked ? asked : null;
+    const after = left == null ? null : left - (now || 0);
+    return {t, tot, used, left, now, after};
+  });
+}
+function renderCalc() {
+  $('calc').innerHTML = calcRows().map(r => `<tr><td>${r.t.replace(' રજા','')}</td>
+    <td><input inputmode="decimal" data-t="${r.t}" data-f="t" value="${esc(st.bal[r.t].t)}"></td>
+    <td><input inputmode="decimal" data-t="${r.t}" data-f="u" value="${esc(st.bal[r.t].u)}"></td>
+    <td>${r.left ?? ''}</td><td>${r.now ?? ''}</td><td style="${r.after < 0 ? 'color:#c62828;font-weight:700' : ''}">${r.after ?? ''}</td></tr>`).join('');
+}
+$('calc').addEventListener('input', e => {
+  const i = e.target; if (!i.dataset.t) return;
+  st.bal[i.dataset.t][i.dataset.f] = i.value; save(); draw(false);
+});
+$('calc').addEventListener('focusout', () => renderCalc());
+
+function autoDays() {
+  const a = $('d1').value, b = $('d2').value || $('d1').value;
+  if (!a) return;
+  const n = Math.round((new Date(b + 'T00:00') - new Date(a + 'T00:00')) / 864e5) + 1;
+  if (n > 0) $('days').value = n;
+}
+$('d1').addEventListener('change', () => { if (!$('d2').value || $('d2').value < $('d1').value) $('d2').value = $('d1').value; autoDays(); draw(); });
+$('d2').addEventListener('change', () => { autoDays(); draw(); });
+
+$('addUsed').addEventListener('click', () => {
+  const t = $('type').value, n = +$('days').value || 0;
+  if (!n) { $('msg').textContent = 'પહેલાં રજાના દિવસ ભરો.'; return; }
+  st.bal[t].u = (num(st.bal[t].u) || 0) + n; save(); draw();
+  $('msg').textContent = `✅ ${gu(n)} દિવસ ${t}માં ઉમેર્યા.`;
+});
+
+// ---- અરજી પાનું ----
+const F = (v, w = 110) => v ? `<span class="v">${esc(gu(v))}</span>` : `<span class="dot" style="min-width:${w}px"></span>`;
+function page() {
+  const v = id => $(id).value.trim();
+  const type = v('type'), days = v('days'), d1 = dmy(v('d1')), d2 = dmy(v('d2')) || d1;
+  const range = d1 && d2 && d1 !== d2 ? `${d1} થી ${d2}` : d1;
+  const rows = calcRows().map(r => `<tr><td>${r.t}</td><td>${r.tot != null ? gu(r.tot) : ''}</td><td>${r.tot != null || r.used ? gu(r.used) : ''}</td><td>${r.left != null ? gu(r.left) : ''}</td><td>${r.now != null ? gu(r.now) : ''}</td><td>${r.after != null ? gu(r.after) : ''}</td></tr>`).join('');
+  return `<section class="page">${DEMO ? '<div class="wm">DEMO</div>' : ''}
+<p>પ્રતિ,</p><p>આચાર્યશ્રી,</p><p>${F(v('school'), 220)}</p><p>તા. ${F(v('taluka'))}, જિ. ${F(v('jilla'))}.</p>
+<p class="ind" style="margin-top:22px"><b>વિષય:</b> ${F(type, 120)} મંજૂર કરવા બાબત.</p>
+<p class="ind" style="margin-top:14px">સવિનય જય ભારત સહ જણાવવાનું કે, હું નીચે સહી કરનાર ${F(v('name'), 200)} હોદ્દો ${F(v('post'))}, શાળા ${F(v('school'), 200)} ખાતે ફરજ બજાવું છું. મારે ${F(v('reason'), 160)} કારણોસર તા. ${F(range, 150)} ના રોજ ${F(days, 40)} દિવસની ${F(type)} પર ઉતરવાની જરૂરિયાત ઊભી થયેલ છે.</p>
+<p>મારી રજાનો હિસાબ નીચે મુજબના કોષ્ટકમાં દર્શાવેલ છે:</p>
+<table><tr><th>રજા</th><th>કુલ મળવાપાત્ર</th><th>અગાઉ ભોગવેલ રજા</th><th>બાકી રહેતી રજા</th><th>હાલ માંગેલ રજા</th><th>હવે પછી બાકી રહેતી રજા</th></tr>${rows}</table>
+<p>મારી ગેરહાજરી દરમિયાન શાળાના વહીવટી તથા શૈક્ષણિક કાર્યનો ચાર્જ શાળાના શિક્ષકશ્રી ${F(v('charge'), 180)} ને સોંપવામાં આવેલ છે.</p>
+<p class="ind">તો ઉપરોક્ત વિગતે મારી તા. ${F(range, 150)} ની ${F(days, 40)} દિવસની ${F(type)} મંજૂર કરવા નમ્ર વિનંતી છે.</p>
+<p class="sigblk" style="margin-top:8px"><b>આભાર સહ,</b></p>
+<p><b>તારીખ:</b> ${F(dmy(v('adate')))}</p><p><b>સ્થળ:</b> ${F(v('place'))}</p>
+<div class="sigblk"><p><b>આપનો વિશ્વાસુ,</b></p><p style="margin-top:26px">${F(v('name'), 180)}</p><p>${F(v('post'))}</p><p>${F(v('school'), 200)}</p></div>
+<p style="margin-top:20px"><b>ચાર્જ સંભાળનાર શિક્ષકની સહી:</b> <span class="dot" style="min-width:180px"></span></p>
+<p><b>નામ અને હોદ્દો:</b> ${F([v('charge'), v('chargePost')].filter(Boolean).join(', '), 180)}</p>
+<p class="c" style="margin-top:22px"><b>કચેરી ઉપયોગ માટે:</b></p>
+<p class="ind">ઉપરોક્ત વિગતે શ્રી ${F(v('name'), 180)} તા. ${F(range, 150)} ની ${F(days, 40)} દિવસની ${F(type)} મંજૂર / નામંજૂર કરવામાં આવે છે.</p>
+<div class="sigblk" style="margin-top:30px"><p>આચાર્યશ્રી,</p><p>${F(v('school'), 200)}</p></div>
+<div class="credit">ક્રિએટર ડૉ.એમ.આર.બારીયા મો.9624900996</div>
+</section>`;
+}
+function fit() {
+  const p = document.querySelector('.page'); if (!p) return;
+  const wm = p.querySelector('.wm'), cr = p.querySelector('.credit');
+  [wm, cr].forEach(x => x && (x.style.display = 'none'));
+  p.style.fontSize = '15px';
+  for (let fs = 15; p.scrollHeight > p.clientHeight && fs > 11; fs -= .5) p.style.fontSize = fs + 'px';
+  [wm, cr].forEach(x => x && (x.style.display = ''));
+}
+function draw(calc = true) {
+  KEEP.forEach(k => st[k] = $(k).value); save();
+  if (calc) renderCalc();
+  $('wrap').innerHTML = page(); fit(); scalePreview();
+  ready = null; $('sh').textContent = '📤 WhatsApp પર શેર';
+}
+function scalePreview() {
+  const p = document.querySelector('.page'); if (!p) return;
+  const w = $('wrap').clientWidth - 20, k = Math.min(1, w / 794);
+  p.style.transform = k < 1 ? `scale(${k})` : ''; p.style.transformOrigin = 'top left';
+  $('wrap').style.height = k < 1 ? (1123 * k + 20) + 'px' : '';
+}
+addEventListener('resize', scalePreview);
+FIELDS.forEach(id => $(id).addEventListener('input', () => draw()));
+$('days').addEventListener('input', () => draw());
+
+// ---- PDF / શેર / પ્રિન્ટ ----
+async function makePdf() {
+  if (!window.html2canvas || !window.jspdf) throw Error('ઇન્ટરનેટ ચાલુ રાખી પેજ ફરી ખોલો.');
+  await document.fonts.ready;
+  const p = document.querySelector('.page'), t = p.style.transform;
+  p.style.transform = '';
+  try {
+    const c = await html2canvas(p, {scale: 2, windowWidth: 900});
+    const pdf = new jspdf.jsPDF({orientation: 'portrait', unit: 'mm', format: 'a4'});
+    pdf.addImage(c.toDataURL('image/jpeg', .92), 'JPEG', 0, 0, 210, 297);
+    return pdf;
+  } finally { p.style.transform = t; }
+}
+const fname = () => `rajaa-report-${$('d1').value || ymd(new Date())}.pdf`;
+async function run(fn) {
+  $('msg').textContent = 'PDF તૈયાર થાય છે…';
+  try { await fn(await makePdf()); } catch(e) { $('msg').textContent = 'PDF બની નહીં. ' + e.message; }
+}
+$('dl').addEventListener('click', () => run(p => { p.save(fname()); $('msg').textContent = '✅ PDF ડાઉનલોડ શરૂ થયું.'; }));
+let ready = null;
+$('sh').addEventListener('click', async () => {
+  if (ready) {
+    try { await navigator.share({files: [ready], title: 'રજા રિપોર્ટ'}); $('msg').textContent = ''; } catch(e) {}
+    ready = null; $('sh').textContent = '📤 WhatsApp પર શેર'; return;
+  }
+  run(p => {
+    const file = new File([p.output('blob')], fname(), {type: 'application/pdf'});
+    if (navigator.canShare && navigator.canShare({files: [file]})) {
+      ready = file; $('sh').textContent = '👉 હવે શેર કરવા ફરી દબાવો'; $('msg').textContent = 'PDF તૈયાર છે.';
+    } else {
+      p.save(fname()); $('msg').textContent = 'આ બ્રાઉઝરમાં સીધું શેર થતું નથી. PDF ડાઉનલોડ કરી છે, તેને WhatsApp માં Document તરીકે જોડો.';
+    }
+  });
+});
+$('pr').addEventListener('click', () => {
+  const p = document.querySelector('.page'), t = p.style.transform;
+  p.style.transform = ''; window.print(); p.style.transform = t;
+});
+
+draw();
+if (document.fonts) document.fonts.ready.then(() => { fit(); });
+}
+</script>
+</body>
+</html>

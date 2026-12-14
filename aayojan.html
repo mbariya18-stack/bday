@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>માસવાર પાઠ આયોજન 2026-27</title>
+<script>
+/* ===================== ફક્ત આ ભાગ બદલો (index.html જેવો જ) ===================== */
+window.APP_OWNER = { name: 'ડૉ. એમ. આર. બારીયા', phone: '919624900996' };
+window.APP_SALT = 'duZgOfdUgIaNG4WGrr5CbGZA';
+/* ============================================================ */
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+body{margin:0;font-family:"Noto Sans Gujarati",Shruti,sans-serif;background:#e7efe9;color:#14231c}
+header{background:#1f4d3a;color:#fff;padding:14px;font-size:20px;font-weight:700}
+main{padding:12px;max-width:1160px;margin:auto}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+label{font-size:14px;font-weight:600}
+input,select{display:block;width:100%;box-sizing:border-box;padding:9px;margin-top:4px;font:inherit;border:1px solid #8aa596;border-radius:4px}
+#subs label{display:inline-block;margin:10px 14px 0 0}#subs input{display:inline;width:auto;margin-right:5px}
+.b{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+button{font:inherit;font-weight:700;padding:10px 16px;border:0;border-radius:4px;background:#1f4d3a;color:#fff}
+#wrap{overflow:auto}
+.page{width:1122px;height:793px;box-sizing:border-box;padding:30px;background:#fff;color:#000;margin-bottom:12px;overflow:hidden}
+.page h1{font-size:20px;text-align:center;margin:0}.page h2{font-size:15px;text-align:center;margin:4px 0 10px}
+.info{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px}
+th,td{border:1px solid #222;padding:3px 5px;vertical-align:middle;line-height:1.45}
+th{background:#dcebe2}td.m{font-weight:700;text-align:center}td[contenteditable]{white-space:pre-wrap}
+.sign{display:flex;justify-content:space-between;margin-top:36px;font-size:13px}
+@media print{@page{size:A4 landscape;margin:0}body{background:#fff}header,.no{display:none}main{padding:0;max-width:none}#wrap{overflow:visible}.page{margin:0;break-after:page}}
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap;background:#14231c;padding:8px 12px}
+nav.tabs a{color:#fff;text-decoration:none;padding:9px 14px;border-radius:8px;font-weight:700;background:rgba(255,255,255,.12)}
+nav.tabs a.on{background:#fff;color:#1f4d3a}
+#banner{max-width:1160px;margin:10px auto 0;padding:10px 14px;border-radius:8px;font-weight:600;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#banner.lic{background:#e3f6e8;color:#1b5e2b}#banner.demo{background:#fff3cd;color:#6b4e00}
+#banner a{background:#25d366;color:#0b3d1f;text-decoration:none;padding:9px 14px;border-radius:8px;font-weight:700}
+#expired{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;padding:20px;z-index:9}
+#expired div{background:#fff;border-radius:12px;padding:24px;max-width:420px;text-align:center}
+#expired a{display:inline-block;margin-top:12px;background:#25d366;color:#0b3d1f;text-decoration:none;padding:12px 18px;border-radius:8px;font-weight:700}
+input.locked{background:#e3ece6}
+.page .wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:220px;font-weight:700;color:rgba(0,0,0,.09);transform:rotate(-25deg);pointer-events:none;z-index:2}
+@media print{nav.tabs,#banner{display:none}}
+fieldset{border:1px solid #8aa596;border-radius:4px;margin:0 0 8px}legend{font-weight:700}
+.page{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page h1{font-size:26px;color:#fff;background:linear-gradient(90deg,#6a1b9a,#c2185b,#e65100);padding:8px;border-radius:8px 8px 0 0}
+.page h2{font-size:17px;color:#0d2a6b;background:#ffd54f;padding:5px;margin:0 0 8px;border-radius:0 0 8px 8px}
+.page th{background:#0d47a1;color:#fff}
+.page td.m{background:#fff3c4;color:#6a1b9a}
+.page .info{color:#0d2a6b;font-weight:700}
+.page .w{display:inline-block;margin:0 .15em}
+.page{position:relative}.page .credit{position:absolute;left:0;right:0;bottom:9px;text-align:center;font-size:11px;color:#555}
+.chip{display:inline-block;width:46px;margin:2px;padding:4px 0;background:#fff;color:#14231c;border:1px solid #8aa596;font-weight:700}
+.chip small{display:block;font-size:10px;font-weight:400}.chip.h{background:#c62828;color:#fff;border-color:#c62828}
+#nbbox input{display:inline-block;width:auto}
+</style>
+<style>.cstrip{background:#eef3ff;border:1px solid #c9d6f2;color:#16213a;border-radius:10px;padding:10px 12px;margin:0 0 12px;font-size:15px;line-height:1.5}.cstrip a{color:#1d3f8f;font-weight:700;white-space:nowrap}</style>
+</head>
+<body>
+<nav class="tabs"><a href="./">🏠 મારી વિગત</a><a href="janmadivas.html">🎂 જન્મદિવસ કાર્ડ</a><a class="on" href="aayojan.html">📅 વાર્ષિક આયોજન</a><a href="rajaa.html">📝 રજા રિપોર્ટ</a></nav>
+<header>માસવાર પાઠ આયોજન 2026-27</header>
+<div style="padding:0 12px" class="no"><div id="banner"></div></div>
+<div id="expired" role="dialog" aria-modal="true"><div>
+  <h2>⏳ એપની માન્યતા પૂરી થઈ છે</h2><p id="expText"></p>
+  <a id="renewLink" href="#" target="_blank" rel="noopener">📲 રિન્યૂ માટે WhatsApp કરો</a>
+</div></div>
+<main>
+<div class="no">
+<div class="f">
+<label>શાળાનું નામ<input id="school"></label>
+<label>શિક્ષકનું નામ<input id="name"></label>
+<label>હોદ્દો<input id="post" placeholder="દા.ત. મદદનીશ શિક્ષક"></label>
+<label>વર્ગ શિક્ષક (ધોરણ-વર્ગ)<input id="cls" placeholder="દા.ત. ૩-અ"></label>
+<label>શું બનાવવું છે<select id="mode"><option value="p">માસવાર / વાર્ષિક આયોજન</option><option value="n">દૈનિક નોંધ પોથી (એક માસની)</option></select></label>
+<label id="monthL" style="display:none">માસ<select id="month"><option value="0">જૂન</option><option value="1">જુલાઈ</option><option value="2">ઓગસ્ટ</option><option value="3">સપ્ટેમ્બર</option><option value="4">ઓક્ટોબર</option><option value="5">નવેમ્બર</option><option value="6">ડિસેમ્બર</option><option value="7">જાન્યુઆરી</option><option value="8">ફેબ્રુઆરી</option><option value="9">માર્ચ</option><option value="10">એપ્રિલ</option></select></label>
+<label id="termL">આયોજનનો પ્રકાર<select id="term"><option value="y">વાર્ષિક આયોજન</option><option value="1">પ્રથમ સત્ર</option><option value="2">દ્વિતીય સત્ર</option><option value="b">બંને સત્ર (અલગ પાનાં)</option></select></label>
+</div>
+<p><b>તમે જે ધોરણમાં જે વિષય ભણાવો છો તે પસંદ કરો</b></p>
+<div id="subs"></div>
+<p id="note"></p>
+<div id="nbbox" style="display:none"><p><b>રજાઓ:</b> રવિવાર અને સામાન્ય રજાઓ આપમેળે બંધ છે. તારીખ પર ટૅપ કરી રજા / કામકાજનો દિવસ બદલો (લાલ = રજા). દિવાળી વેકેશન કે પરીક્ષાના દિવસો નીચેથી ઉમેરો.</p><div id="chips"></div>
+<p>લાંબી રજા: <input type="date" id="r1"> થી <input type="date" id="r2"> <button type="button" id="addR">રજા ઉમેરો</button> <button type="button" id="rstR">રજા રીસેટ</button></p></div>
+<div class="b"><button id="pr">પ્રિન્ટ કરો</button><button id="dl">PDF ડાઉનલોડ કરો</button><button id="sh">WhatsApp પર શેર કરો</button></div>
+<p id="msg" role="status"></p>
+</div>
+<div id="wrap"></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+// ---- લાઇસન્સ (જન્મદિવસ એપ સાથે સરખું) ----
+const OWNER=window.APP_OWNER,SALT=window.APP_SALT;
+function sig(p){let a=0x811c9dc5,b=0x1234567;const s=SALT+'|'+p;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,16777619)>>>0;b=Math.imul(b^c,2246822519)>>>0;b=(b^(b>>>13))>>>0}return a.toString(36)+b.toString(36)}
+function decode(code){try{const [p,k]=code.split('.');if(!p||sig(p)!==k)return null;const bin=atob(p.replace(/-/g,'+').replace(/_/g,'/'));return JSON.parse(new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0))))}catch(e){return null}}
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+let lic=null;
+{const m=location.hash.match(/s=([\w.-]+)/);let code=m&&m[1];
+ if(code&&decode(code)){try{localStorage.setItem('bday-lic',code)}catch(e){}}else{try{code=localStorage.getItem('bday-lic')}catch(e){code=null}}
+ lic=code?decode(code):null;}
+const DEMO=!lic;
+const waOwner=msg=>`https://wa.me/${OWNER.phone}?text=${encodeURIComponent(msg)}`;
+const escH=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+{const b=$('banner');
+ if(lic){b.className='lic';b.innerHTML=`<span>✅ ${escH(lic.s)} માટે લાઇસન્સ${lic.e?' · માન્યતા: '+escH(lic.e.split('-').reverse().join('/'))+' સુધી':''}</span>`;
+   if(lic.e&&today()>lic.e){$('expText').textContent=`${lic.s} માટેની આ એપ ${lic.e.split('-').reverse().join('/')} સુધી માન્ય હતી. ફરી ચાલુ કરવા માટે સંપર્ક કરો.`;$('renewLink').href=waOwner(`નમસ્તે, ${lic.s} માટેની એપ રિન્યૂ કરવી છે.`);$('expired').style.display='flex'}}
+ else{b.className='demo';b.innerHTML=`<span>આ ડેમો વર્ઝન છે, દરેક પાના પર DEMO લખાશે. તમારી શાળાના નામ સાથેની પૂરી એપ માટે સંપર્ક કરો.</span><a href="${waOwner('નમસ્તે, મારે વાર્ષિક આયોજન અને જન્મદિવસ એપ મારી શાળા માટે જોઈએ છે.')}" target="_blank" rel="noopener">📲 પૂરી એપ મેળવો</a>`}}
+const WM=()=>DEMO?'<div class="wm">DEMO</div>':'';
+const M=['જૂન','જુલાઈ','ઓગસ્ટ','સપ્ટેમ્બર','ઓક્ટોબર','નવેમ્બર','ડિસેમ્બર','જાન્યુઆરી','ફેબ્રુઆરી','માર્ચ','એપ્રિલ'];
+const base=['ગુજરાતી','ગણિત','પર્યાવરણ','અંગ્રેજી'], upper=['ગુજરાતી','ગણિત','વિજ્ઞાન અને ટેક.','સામાજિક વિજ્ઞાન','હિન્દી','અંગ્રેજી','સંસ્કૃત'];
+const SUB={3:base,4:['ગુજરાતી','ગણિત','પર્યાવરણ','હિન્દી','અંગ્રેજી'],5:['ગુજરાતી','ગણિત','પર્યાવરણ','હિન્દી','અંગ્રેજી'],6:upper,7:upper,8:upper};
+const B='બ્રીજ કોર્સ',P='પુનરાવર્તન';
+const g1='૧. વાંદરાને વાંચતા ન આવડે',g2='૨. પોટલાં ટપકે ટપ્પ',g3='૩. હું પતંગિયું મારા પીલ્લુંનું',g4='૪. સસલાંની પાછળ કૂતરો',g6='૬. બતક અને અથવા પણ હંસ',g7='૭. એક છલાંગ દરિયો કૂદો',g8='૮. કીડી હતી કે હાથી હશે',g9='૯. રંગબેરંગી મસાલિયું';
+const D={3:{
+'ગુજરાતી':[B,[g1,g2],[g2,g3],[g3,g4],[g4,'૫. કોરો કાચબો ભીનો ચાંદો'],g6,[g6,g7],[g7,g8],[g8,g9],[g9,'૧૦. ચાલો સૌને રમત મુબારક'],P],
+'ગણિત':[B,['1. નામમાં શું છે?','2. રમકડાંની રમતનો આનંદ'],['3. બેવડી સદી','4. નાનીમા સાથે વેકેશન'],['5. આકાર સાથે આનંદ',"6. 'સો'નું ઘર - ૧"],'7. રક્ષાબંધન','8. વાજબી વહેંચણી',['8. વાજબી વહેંચણી',"9. 'સો'નું ઘર - ૨"],['10. વર્ગખંડમાં આનંદ','11. ભરો અને ઉપાડો'],['12. આપો અને લો','13. સમય વહી જાય છે'],['13. સમય વહી જાય છે','14. સૂરજકુંડનો મેળો'],P],
+'પર્યાવરણ':[B,['1. કુટુંબ અને મિત્રો','2. મેળામાં જઈએ'],['2. મેળામાં જઈએ','3. ઉત્સવોની ઉજવણી'],['4. વનસ્પતિને જાણીએ','5. વનસ્પતિ અને પ્રાણીઓનું સહજીવન'],'6. સુમેળભર્યું જીવન','7. પાણી - એક અમૂલ્ય ભેટ',['7. પાણી - એક અમૂલ્ય ભેટ','8. આપણો ખોરાક'],['9. સ્વસ્થ રહો, મસ્ત રહો','10. વસ્તુઓની દુનિયા'],['10. વસ્તુઓની દુનિયા','11. વસ્તુઓનું નિર્માણ'],'12. કચરાના વ્યવસ્થાપનની જવાબદારી લેવી',P],
+'અંગ્રેજી':[B,'1. Colours All Around','2. Beautiful Birds',['3. Rainbow','4. Lion or Donkey?'],'4. Lion or Donkey?','5. Happy Cloud',['5. Happy Cloud','6. Useful Things'],'7. Our Helpers','8. Animals, Our Friends',['9. Not Hard at all','Enrichment Activities'],'Revision']
+}};
+// months: Jun|Jul|...|Apr ; lessons separated by ~
+const add=(std,o)=>{D[std]={};for(const s in o)D[std][s]=o[s].split('|').map(m=>m.split('~'))};
+add(4,{
+'ગુજરાતી':'બ્રીજ કોર્સ|૧. ખિસ્સામાં પહેલવાન?~૨. તેને તે ઉગશે?|૨. તેને તે ઉગશે?~૩. શંખલાની બહેન છીપલી|૩. શંખલાની બહેન છીપલી~૪. સિંહ ઘૂઘવે બકરો ભાગે|૪. સિંહ ઘૂઘવે બકરો ભાગે~૫. પવન ખીજાય તો ગોળ ઝાપટો|૬. ભાઈબંધ મારો બોલ્યો કુહૂ|૬. ભાઈબંધ મારો બોલ્યો કુહૂ~૭. ખોટો જાદુ ખોટો બાવો?|૭. ખોટો જાદુ ખોટો બાવો?~૮. ટામેટાની દડી, રમે દાદાદાદી|૮. ટામેટાની દડી, રમે દાદાદાદી~૯. કમળજળકમળજળ|૯. કમળજળકમળજળ~૧૦. રંગેસંગે કામ કરો~ફરી એક સ્ટાર - ૨|પુનરાવર્તન',
+'ગણિત':'બ્રીજ કોર્સ|1. ઇંટોની ઇમારત~2. લાંબું અને ટૂંકું|3. ભોપાલનો પ્રવાસ~4. ટીક-ટીક-ટીક~5. દુનિયા જોવાનો રસ્તો|5. દુનિયા જોવાનો રસ્તો~6. ભંગાર વેચનાર~7. જગ અને મગ|7. જગ અને મગ|8. ગાડું અને પૈડાં|8. ગાડું અને પૈડાં~9. અડધું અને પા|10. પેટર્નની રમત~11. ઘડિયા અને ભાગાકાર|12. કેટલું ભારે? કેટલું હલકું~13. ખેતર અને તેની ફરતે વાડ|14. સ્માર્ટ ચાર્ટ~પુનરાવર્તન|પુનરાવર્તન',
+'પર્યાવરણ':'બ્રીજ કોર્સ|૧. રોજ નિશાળે જઈએ~૨. કાનથી કાન~૩. નંદુ સાથે એક દિવસ~૪. અમૃતાની વાર્તા|૪. અમૃતાની વાર્તા~૫. અનીતા અને મધમાખીઓ~૬. રિયાની મુસાફરી~૭. રિયાની ટ્રેન મોડી પડી|૮. રિયા પહોંચી મામાના ઘરે~૯. બદલાતાં કુટુંબો~૧૦. કબડ્ડી.. કબડ્ડી..~૧૧. વાડીમાં|૧૨. બદલાતો સમય~૧૩. નદીની સફર|૧૪. રાજુનું ખેતર|૧૪. રાજુનું ખેતર~૧૫. બજારથી ઘર સુધી~૧૬. કામનો મહિનો~૧૭. તેજલ અમદાવાદમાં|૧૮. ગામ-ગામનાં પાણી~૧૯. સાથે જમીએ~૨૦. ખોરાક અને મજા|૨૧. જગત મારા ઘરમાં~૨૨. પટોળાં~૨૩. દેશ-પરદેશ|૨૪. મસાલેદાર કોયડા~૨૫. મારો જિલ્લો|પુનરાવર્તન',
+'હિન્દી':'બ્રીજ કોર્સ|—|—|—|—|1. नई राह|1. नई राह~2. बढ़ते कदम|3. गिनती (१ से २०)~4. अपने बारे में…~पुनरावर्तन १|5. धम्मक धम्मक आता हाथी~6. टपका का डर|7. झूला~8. चतुर चूहा~पुनरावर्तन २|पुनरावर्तन',
+'અંગ્રેજી':"બ્રીજ કોર્સ|1. Let's Celebrate|2. Animals - Our Faithful Friends~3. My Action|4. I Love My Family~5. I Can|5. I Can|6. The Sky is Falling|6. The Sky is Falling~7. Did It Yesterday, Do It Today|8. My Moods, My Feelings|9. Our World|10. Safety First|Revision - 2"
+});
+add(5,{
+'ગુજરાતી':'બ્રીજ કોર્સ|1. મજા તો : માળિયામાં…~2. બે વરસાદ ને પાંચ પીપર|2. બે વરસાદ ને પાંચ પીપર~3. સવારે સળવળ|3. સવારે સળવળ~4. તડકો અધમણ, ડાંગર|4. તડકો અધમણ, ડાંગર~5. ધોયો અને ખાધો|6. અખિયોં કી ડિબિયામાં ચાંદો…|6. અખિયોં કી ડિબિયામાં ચાંદો, સૂરજ, પ્હાડ~7. ઢેબરાંનો ન્યાય|7. ઢેબરાંનો ન્યાય~8. લીલાછમ ખેતરનો રખેવાળ|8. લીલાછમ ખેતરનો રખેવાળ~9. મારે પણ આવો ભાઈ હોય!|9. મારે પણ આવો ભાઈ હોય!~10. ડુંગરનો ભેરુ|પુનરાવર્તન',
+'ગણિત':'બ્રીજ કોર્સ|1. રાષ્ટ્રીય ફળ - કેરી~2. આકાર અને ખૂણા|3. કેટલા ચોરસ?~4. ભાગ અને પૂર્ણ~5. તે સરખું દેખાય છે?|5. તે સરખું દેખાય છે?~6. તું મારો ગુણક, હું તારો અવયવ~7. તમે પેટર્ન (ભાત) જોઈ શકો છો?|7. તમે પેટર્ન (ભાત) જોઈ શકો છો?|8. નકશા - આલેખન|8. નકશા - આલેખન~9. ખોખાં અને રેખાચિત્ર|10. દસમો અને સોમો ભાગ~11. ક્ષેત્રફળ અને પરિમિતિ|12. સ્માર્ટ ચાર્ટ્સ~13. ગુણાકાર અને ભાગાકારની રીતો|14. કેટલું મોટું? કેટલું ભારે?~પુનરાવર્તન|પુનરાવર્તન',
+'પર્યાવરણ':'બ્રીજ કોર્સ|1. મજાની ઇન્દ્રિયો~2. સાપ અને મદારી~3. સ્વાદથી પાચન સુધી~4. કેરીઓ બારેમાસ|4. કેરીઓ બારેમાસ~5. બીજ, બીજ, બીજ~6. જળ એ જ જીવન|7. પાણી સાથેના પ્રયોગો~8. મચ્છર: રોગો અને સારવાર~9. ચઢીએ ઊંચા ચઢાણ~10. દીવાલોની કહાણી|11. સુનીતા અવકાશમાં~12. જો આ ખૂટી જાય તો?|13. પહાડી રહેઠાણ|13. પહાડી રહેઠાણ~14. જ્યારે ધરતી ધ્રૂજી ઊઠી!~15. ઠંડું કે ગરમ~16. સ્વચ્છતા આપણું કામ|17. દીવાલ ઓળંગી લીધી~18. હવે અમે ક્યાં જઈએ~19. બીજ કહે છે ખેડૂતની વાર્તા|19. બીજ કહે છે ખેડૂતની વાર્તા~20. જંગલો કોના?~21. જેવા પિતા તેવી દીકરી|21. જેવા પિતા તેવી દીકરી~22. ફરી ઉપડ્યા~23. અમે ગુજરાતી|પુનરાવર્તન',
+'હિન્દી':'બ્રીજ કોર્સ|1. यातायात~2. गिनती २१ से ५०~3. नन्हा मुन्ना राही हूँ|3. नन्हा मुन्ना राही हूँ~4. सोच अपनी अपनी~पुनरावर्तन १~5. चिड़ियाघर की सैर|6. हँसी का पिटारा~7. खाना खजाना~8. भरत मिलाप|8. भरत मिलाप~पुनरावर्तन २|9. कैसा शोर?|9. कैसा शोर?~10. सीखो~11. सच्चा बालक|12. दुमदुमा गाँव के बच्चे~13. स्वच्छता~पुनरावर्तन ३|14. हम भारत की शान हैं~15. खरगोश और हाथी|16. पहेलियाँ~पुनरावर्तन ४|पुनरावर्तन',
+'અંગ્રેજી':"બ્રીજ કોર્સ|1. Smile Please!|2. Helping Hands~3. Nature - God's Gift|4. Animals - The Living Wonders~5. A Beautiful Bond|5. A Beautiful Bond|6. Cleanliness Habits|6. Cleanliness Habits~7. Think Differently|8. Sharing is Caring|9. Friendship|10. Life Skills|Revision"
+});
+add(6,{
+'ગુજરાતી':'બ્રીજ કોર્સ|૧. પર્વત તારા~૨. વાર્તા રે વાર્તા~૩. ચોમાસામાં સૃષ્ટિસૌંદર્ય|૪. દૃષ્ટિ પારની સૃષ્ટિ~૫. જય જય ગરવી ગુજરાત!~૬. રાષ્ટ્રીય શાયર…|૭. નવી નવાઈનું સરઘસ~૮. રામ રાખે તેમ રહીએ|૯. નામનો મોહ છૂટ્યો~૧૦. લેખણ ઝાલી નો રહી|૧૧. દૂર શું? નજીક શું?|૧૧. દૂર શું? નજીક શું?~૧૨. અપરાજેય~૧૩. પરોપકારી મનુષ્યો|૧૩. પરોપકારી મનુષ્યો~૧૪. એક ઇડરનો વાણિયો~૧૫. બે રૂપિયા|૧૬. શેરીએ આવે સાદ~૧૭. સાપુતારાનો પ્રવાસ|૧૮. એકલો જાને રે~૧૯. કોઈ દેખાડો!|પુનરાવર્તન',
+'ગણિત':'બ્રીજ કોર્સ|1. ગણિતમાં પેટર્ન~2. રેખાઓ અને ખૂણાઓ|2. રેખાઓ અને ખૂણાઓ~3. સંખ્યાની રમત|4. માહિતીનું નિયમન અને રજૂઆત|5. અવિભાજ્ય સંખ્યાઓ|6. પરિમિતિ અને ક્ષેત્રફળ|6. પરિમિતિ અને ક્ષેત્રફળ~7. અપૂર્ણાંક|8. રચનાઓ સાથે રમત|9. સંમિતિ|10. શૂન્યની બીજી બાજુ|પુનરાવર્તન',
+'વિજ્ઞાન અને ટેક.':'બ્રીજ કોર્સ|1. વિજ્ઞાનની અદ્ભુત દુનિયા~2. સજીવ સૃષ્ટિમાં વિવિધતા|3. ઉચિત આહાર: સ્વસ્થ શરીરનો માર્ગ~4. ચુંબકને જાણીએ|5. લંબાઈનું માપન અને ગતિ|6. આપણી આસપાસની સામગ્રી|7. તાપમાન અને તેનું માપન|7. તાપમાન અને તેનું માપન~8. પાણીની વિવિધ અવસ્થાઓની યાત્રા|9. રોજિંદા જીવનમાં અલગીકરણની પદ્ધતિઓ~10. સજીવોની લાક્ષણિકતાઓ|10. સજીવોની લાક્ષણિકતાઓ~11. કુદરતનો અમૂલ્ય ખજાનો|12. પૃથ્વીને પાર|પુનરાવર્તન',
+'સામાજિક વિજ્ઞાન':"બ્રીજ કોર્સ|1. પૃથ્વી પર સ્થાનોની સ્થિતિ~4. ઇતિહાસની સમયરેખા અને તેના સ્ત્રોત|2. મહાસાગરો અને ખંડો~7. ભારતનાં સાંસ્કૃતિક મૂળ|9. કુટુંબ અને સમુદાય~10. મૂળભૂત લોકશાહી તંત્ર-ભાગ 1|13. કાર્યનું મૂલ્ય|3. ભૂમિ સ્વરૂપો અને જીવન|3. ભૂમિ સ્વરૂપો અને જીવન~8. વિવિધતામાં એકતા અથવા 'અનેકમાં એક'|5. ઇન્ડિયા અર્થાત્ ભારત~11. મૂળભૂત લોકશાહી-ભાગ 2|6. ભારતીય સભ્યતાનો પ્રારંભ~12. મૂળભૂત લોકશાહી-ભાગ 3|12. મૂળભૂત લોકશાહી-ભાગ 3~14. આપણી આસપાસની આર્થિક પ્રવૃત્તિઓ|પુનરાવર્તન",
+'હિન્દી':'બ્રીજ કોર્સ|1. दयालु शिकारी~2. एक जगत एक लोक~3. समझदार नन्ही|3. समझदार नन्ही~4. गिनती ५१ से १००~पुनरावर्तन १~5. धरती को महकाएँ|6. सुबह~7. बूझो तो जाने~8. राजा का हिस्सा|8. राजा का हिस्सा~पुनरावर्तन २|1. इतनी शक्ति हमें देना|1. इतनी शक्ति हमें देना~2. अनूठे इंसान|3. जरा मुस्कुराइए~4. पुस्तक हमारी मित्र|5. जय विज्ञान की~6. न्याय|7. यह भी एक परीक्षा~पुनरावर्तन|पुनरावर्तन',
+'અંગ્રેજી':'બ્રીજ કોર્સ|1. Health is Wealth~2. Manners Matter|2. Manners Matter~3. Strength of Nature|4. Circle of Love~5. Around the World|5. Around the World~Revision|6. Unity in Diversity|6. Unity in Diversity~7. Be a Champion|8. I am Capable|9. Techno-Tour|10. School of Skills|Revision',
+'સંસ્કૃત':'બ્રીજ કોર્સ|1. चित्रपदानि १,२,३,४~2. आकाश: पतति~3. लेखनम्|4. संख्या~5. हस्ती हस्ती हस्ती~पुनरावर्तन १~6. सप्तवासरा:|7. करोतु~8. काकस्य चातुर्यम्~9. समय:|9. समय:~पुनरावर्तन २|1. मम अङ्गानि|2. दक्षिण पादम्~3. करोमि~4. प्रहेलिका|4. प्रहेलिका~5. मम विद्यालय:~6. भवतु भारतम्~पुनरावर्तन १|7. सुभाषितानि~8. जन्मदिनोत्सव:|9. सूक्तय:~पुनरावर्तन २|पुनरावर्तन'
+});
+add(7,{
+'ગુજરાતી':'બ્રીજ કોર્સ|૧. પ્રાણીમાત્રને~૨. ગુપ્તદાન~૩. અમારી કામધેનુ|૪. ચાલો, ચરણ ઉપાડો~૫. તમે સાપથી ડરો છો કે?~૬. અવિરામ યુદ્ધ|૭. હરિ, ઘરે આવો ને!~૮. સાહેબ, બધા જોડાઈ ગયા છે~૯. રત્નભોજન~૧૦. ગુજરાતનાં ગરવાં લોકગાયિકા|૧૦. ગુજરાતનાં ગરવાં લોકગાયિકા~૧૧. વાગે છે રે વાગે છે|૧૧. વાગે છે રે વાગે છે~૧૨. સરહદની સફરે|૧૨. સરહદની સફરે~૧૩. સમરથલાલ સૂરણવાળાને…~૧૪. રે પંખીડા! સુખથી ચણજો|૧૫. દાદાજીનો પત્ર~૧૬. આખરે ભૂલો ચેત્યો!~૧૭. સફળ યાત્રા|૧૭. સફળ યાત્રા~૧૮. અંતિમ પ્રયાસ~૧૯. ઘડવૈયા|૨૦. જાદુઈ થેલો~૨૧. મોતીમાળા|પુનરાવર્તન',
+'ગણિત':'બ્રીજ કોર્સ|૧. પૂર્ણાંક સંખ્યાઓ~૨. અપૂર્ણાંક અને દશાંશ સંખ્યાઓ|૨. અપૂર્ણાંક અને દશાંશ સંખ્યાઓ~૩. માહિતીનું નિયમન~૪. સાદા સમીકરણ|૪. સાદા સમીકરણ~૫. રેખા અને ખૂણા~૬. ત્રિકોણ અને ગુણધર્મો|૬. ત્રિકોણ અને ગુણધર્મો|૭. રાશિઓની તુલના|૭. રાશિઓની તુલના~૮. સંમેય સંખ્યાઓ|૯. પરિમિતિ અને ક્ષેત્રફળ~૧૦. બીજગણિતીય પદાવલી|૧૧. ઘાત અને ઘાતાંક~૧૨. સંમિતિ|૧૩. ઘન આકારોનું પ્રત્યક્ષીકરણ~પુનરાવર્તન|પુનરાવર્તન',
+'વિજ્ઞાન અને ટેક.':'બ્રીજ કોર્સ|૧. વનસ્પતિમાં પોષણ~૨. પ્રાણીઓમાં પોષણ|૩. ઉષ્મા~૪. એસિડ, બેઇઝ અને ક્ષાર|૫. ભૌતિક અને રાસાયણિક ફેરફારો~૬. સજીવોમાં શ્વસન|૬. સજીવોમાં શ્વસન|૭. પ્રાણીઓ અને વનસ્પતિમાં વહન|૭. પ્રાણીઓ અને વનસ્પતિમાં વહન~૮. વનસ્પતિમાં પ્રજનન|૯. ગતિ અને સમય~૧૦. વિદ્યુતપ્રવાહ અને તેની અસરો|૧૧. પ્રકાશ~૧૨. જંગલો|૧૩. દૂષિત પાણીની વાર્તા|સમગ્ર પુનરાવર્તન',
+'સામાજિક વિજ્ઞાન':'બ્રીજ કોર્સ|૧. રાજપૂતયુગ: નવા શાસકો~૧૦. પૃથ્વીની આંતરિક રચના અને ભૂમિસ્વરૂપો|૨. દિલ્લી સલ્તનત~૩. મુઘલ સામ્રાજ્યો~૧૫. લોકશાહીમાં સમાનતા~૪. મધ્યયુગીન સ્થાપત્યો, શહેરો|૪. મધ્યયુગીન સ્થાપત્યો, શહેરો~૧૧. પર્યાવરણના ઘટકો અને…~૧૬. રાજ્ય સરકાર|૧૨. વાતાવરણમાં સજીવો પર…|૫. આદિવાસી|૫. આદિવાસી~૧૭. જાતિગત ભિન્નતા~૬. વિચરતી અને વિમુક્ત જાતિઓ|૬. વિચરતી અને વિમુક્ત જાતિઓ~૧૩. આપત્તિ અને વ્યવસ્થાપનો~૧૮. સંચાર માધ્યમ અને જાહેરાત|૭. ભક્તિયુગ: ધાર્મિક સમુદાયો અને વિચારકો~૮. પ્રાદેશિક સંસ્કૃતિનું ઘડતર~૧૯. બજાર|૯. અઢારમી સદીના રાજકીય…~૧૪. સંસાધનોનું જતન અને સંરક્ષણ|સમગ્ર પુનરાવર્તન',
+'હિન્દી':'બ્રીજ કોર્સ|1. चित्र के संग संग~2. तब याद तुम्हारी आती है~3. कुत्ते की वफ़ादारी|3. कुत्ते की वफ़ादारी~4. कथनी और करनी~पुनरावर्तन १~5. हिंद देश के निवासी|6. डॉ विक्रम साराभाई~7. ढूँढते रह जाओगे~8. दोहा अष्टक|8. दोहा अष्टक~पुनरावर्तन २|1. बेटी|1. बेटी~2. हम भी बनें महान~3. सच्चा हीरा|4. देश के नाम संदेश~5. धरती की शान~6. मालवजी फौजदार|7. बढ़े कहानी~8. मुस्कान के मोती~पुनरावर्तन १|9. समय सारिणी~10. अंदाज़ अपना-अपना~पुनरावर्तन २|पुनरावर्तन',
+'અંગ્રેજી':'બ્રીજ કોર્સ|1. Water~2. Fairs and Festivals|2. Fairs and Festivals~3. The Guardians of the Green|4. Success~5. Nation First|5. Nation First|6. Value the Values|6. Value the Values~7. Teamwork|8. Express Yourself|9. Feel It, Live It|10. Life Skills|Revision',
+'સંસ્કૃત':'બ્રીજ કોર્સ|1. चित्रपदानि १ से ३~2. मेघो वर्षति~3. कोऽरुक्|4. हास्ययोग~5. चटक चटक~पुनरावर्तन १|6. संख्या~7. विश्वासो नैव कर्तव्य~8. समय:~9. आम्लं द्राक्षाफलम्|9. आम्लं द्राक्षाफलम्~पुनरावर्तन २|1. प्रहेलिका|1. प्रहेलिका~2. वार्तालाप:~3. सुभाषितानि|4. धरा गुर्जरी~5. योजक: तत्र दुर्लभ:~पुनरावर्तन १|6. विज्ञानस्य चमत्कारा:|7. सूक्तय:~पुनरावर्तन २|भाषा सज्जता'
+});
+add(8,{
+'ગુજરાતી':'બ્રીજ કોર્સ|૧. આ તો ઈશ તણો આવાસ~૨. સાઇકલ સવારીની ખાટીમીઠી~૩. ગઢની રઢ છોડો!|૪. અષાઢે~૫. ખોટો જવાબ~૬. બકોર પટેલનો કારેલાંપ્રયોગ|૭. લૈ માણસ છે!~૮. ઘર~૯. મજાનો ખજાનો~૧૦. દુનિયા અમારી|૧૦. દુનિયા અમારી~૧૧. ઉત્તમે આપ્યા ઉત્તર|૧૧. ઉત્તમે આપ્યા ઉત્તર|૧૧. ઉત્તમે આપ્યા ઉત્તર~૧૨. ચીલઝડપ~૧૩. ચાલ મજાની આંબાવાડી|૧૪. બાબુ વીજળી~૧૫. પહેલવહેલો નિર્ણય~૧૬. જાત્રા ફળી!|૧૭. ચિંતા તું શીદને ચિંતા ધરે~૧૮. માંડી અમારી વાત…~૧૯. સિલ્વર સ્ક્રીન|૧૯. સિલ્વર સ્ક્રીન~૨૦. વાવી ઉજાગરો|પુનરાવર્તન',
+'ગણિત':'બ્રીજ કોર્સ|૧. સંમેય સંખ્યાઓ~૨. એક ચલ સુરેખ સમીકરણ|૨. એક ચલ સુરેખ સમીકરણ~૩. ચતુષ્કોણની સમજ~૪. માહિતીનું નિયમન|૪. માહિતીનું નિયમન~૫. વર્ગ અને વર્ગમૂળ~૬. ઘન અને ઘનમૂળ|૬. ઘન અને ઘનમૂળ|૭. રાશિઓની તુલના|૭. રાશિઓની તુલના~૮. બૈજિક પદાવલીઓ અને નિત્યસમ|૯. માપન~૧૦. ઘાત અને ઘાતાંક|૧૧. સમપ્રમાણ અને વ્યસ્તપ્રમાણ~૧૨. અવયવીકરણ|૧૩. આલેખનો પરિચય~પુનરાવર્તન|પુનરાવર્તન',
+'વિજ્ઞાન અને ટેક.':'બ્રીજ કોર્સ|૧. પાક ઉત્પાદન અને વ્યવસ્થાપન~૨. સૂક્ષ્મજીવો: મિત્ર અને શત્રુ|૩. કોલસો અને પેટ્રોલિયમ~૪. દહન અને જ્યોત|૫. વનસ્પતિઓ અને પ્રાણીઓનું સંરક્ષણ~૬. પ્રાણીઓમાં પ્રજનન|૬. પ્રાણીઓમાં પ્રજનન|૭. કિશોરાવસ્થા તરફ|૭. કિશોરાવસ્થા તરફ~૮. બળ અને દબાણ|૯. ઘર્ષણ~૧૦. ધ્વનિ|૧૧. વિદ્યુતપ્રવાહની રાસાયણિક અસરો~૧૨. કેટલીક કુદરતી ઘટનાઓ|૧૩. પ્રકાશ|પુનરાવર્તન',
+'સામાજિક વિજ્ઞાન':'બ્રીજ કોર્સ|૧. ભારતમાં યુરોપિયનો અને અંગ્રેજી શાસન~૯. સંસાધન|૨. ભારતમાં બ્રિટિશ શાસન~૩. ભારતનો પ્રથમ સ્વાતંત્ર્યસંગ્રામ~૧૫. ભારતીય બંધારણ~૪. અંગ્રેજ સમયનાં શહેરો…|૪. અંગ્રેજ સમયનાં શહેરો…~૧૦. ખનીજ અને ઊર્જા સંસાધન~૧૬. સંસદ અને કાયદો|૧૧. ખેતી|૫. અંગ્રેજ શાસન સમયની…|૫. અંગ્રેજ શાસન સમયની…~૧૨. ઉદ્યોગો~૬. સ્વાતંત્ર્ય ચળવળો|૬. સ્વાતંત્ર્ય ચળવળો~૧૩. માનવ સંસાધન~૧૭. ન્યાયતંત્ર|૭. આધુનિક ભારતમાં કલા~૮. સ્વતંત્રતા પછીનું ભારત~૧૮. સામાજિક ન્યાય અને સામાજિક વિસંગતતા|૧૪. આપત્તિ વ્યવસ્થાપન~૧૯. સામાજિક આર્થિક ક્ષેત્રે…|પુનરાવર્તન',
+'હિન્દી':'બ્રીજ કોર્સ|1. तेरी है ज़मीं~2. ईदगाह~3. अंतरिक्ष परी सुनीता विलियम्स|4. उठो, धरा के अमर सपूतो~5. सवाल बालमन के जवाब…~पुनरावर्तन १~6. भरत|7. सोच अपनी अपनी~8. माँ! कह एक…~9. ममता|9. ममता~पुनरावर्तन २|1. पत्र एवं डायरी|1. पत्र एवं डायरी~2. कच्छ की सैर~3. मत बाँटो इंसान को|4. कर्मयोगी लालबहादुर~5. दोहे~6. तूफानों की ओर~पुनरावर्तन १|7. हार की जीत~8. हँसना मना है|9. उलझन-सुलझन~पुनरावर्तन २|पुनरावर्तन',
+'અંગ્રેજી':'બ્રીજ કોર્સ|1. Q for Question (Act 1 to 6)|2. LMBB (Act 1 to 8)|3. What were you doing (Act 1 to 7)~4. Sun Tour (Act 1 to 8)|4. Sun Tour (Act 1 to 8)~Revision|1. I will be that|1. I will be that~2. You love Eng. (Act 7 to 11)|3. Ah! Oh Ouch (Act 1 to 6)|4. Tell me why?|5. English Plus~Revision|Revision',
+'સંસ્કૃત':'બ્રીજ કોર્સ|1. चित्रपदानि १~2. चित्रपदानि २~3. आत्मश्रद्धाया: प्रभाव:|4. एहि सुधीर~5. शिलाया: प्रवास:~पुनरावर्तन १~6. विनोदपद्यानि|6. विनोदपद्यानि~7. संख्या~8. मम दिनचर्या|8. मम दिनचर्या~पुनरावर्तन २|1. पुत्री मम खलु निद्राति|1. पुत्री मम खलु निद्राति~2. खेलमहोत्सव:~3. प्रहेलिका|4. प्रेरणादीप: चाणक्य:~5. प्रभातवर्णनम्~पुनरावर्तन १~6. रमणीया नगरी|7. सुभाषितानि|8. मनुष्यसिंहयो: मैत्री~पुनरावर्तन २|भाषा सज्जता'
+});
+let edits={},info={};
+try{edits=JSON.parse(localStorage.getItem('edits'))||{};info=JSON.parse(localStorage.getItem('info'))||{}}catch(e){}
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const F=['school','name','post','cls'];
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+function subjects(){
+  $('subs').innerHTML=Object.keys(SUB).map(std=>`<fieldset><legend>ધોરણ ${std}</legend>${SUB[std].map(s=>`<label><input type="checkbox" data-std="${std}" value="${s}" ${(info.sel||[]).includes(std+'|'+s)?'checked':''}>${s}</label>`).join('')}</fieldset>`).join('');
+}
+const chosen=()=>[...document.querySelectorAll('#subs input:checked')];
+const stds=()=>[...new Set(chosen().map(i=>i.dataset.std))];
+const words=s=>String(s).trim().split(/\s+/).map(w=>`<span class="w">${esc(w)}</span>`).join(' ');
+function drawPlan(){
+  const t=$('term').value,sel=chosen();
+  info.sel=sel.map(i=>i.dataset.std+'|'+i.value);save('info',info);
+  $('note').textContent='કોઈ પણ ખાનામાં ટૅપ કરીને સુધારો કરી શકો છો.';
+  const first=['પ્રથમ સત્ર',0,5],second=['દ્વિતીય સત્ર',5,11];
+  const pages={y:[['વાર્ષિક',0,11]],1:[first],2:[second],b:[first,second]}[t];
+  // up to 5 subject columns per page, shared evenly
+  const n=Math.ceil(sel.length/5),groups=[];
+  for(let i=0,at=0;i<n;i++){const size=Math.ceil((sel.length-at)/(n-i));groups.push(sel.slice(at,at+=size))}
+  $('wrap').innerHTML=sel.length?pages.flatMap(([title,a,z])=>groups.map(cols=>`<section class="page">${WM()}<div class="in">
+<h1>${words($('school').value||'શાળાનું નામ')}</h1><h2>${words(`ધોરણ ${[...new Set(cols.map(c=>c.dataset.std))].join(', ')} — ${title} આયોજન 2026-27`)}</h2>
+<div class="info"><span>શિક્ષક: ${words($('name').value)}</span><span>હોદ્દો: ${words($('post').value)}</span><span>વર્ગ શિક્ષક: ${words($('cls').value)}</span></div>
+<table><tr><th style="width:90px">માસ</th>${cols.map(c=>`<th>ધોરણ ${c.dataset.std}<br>${c.value}</th>`).join('')}</tr>
+${M.slice(a,z).map((m,i)=>`<tr><td class="m">${m}</td>${cols.map(c=>{const std=c.dataset.std,s=c.value;const k=std+'|'+s+'|'+(a+i);const v=edits[k]??[].concat(D[std]?.[s]?.[a+i]??'').join('\n');return `<td contenteditable data-k="${k}">${esc(v)}</td>`}).join('')}</tr>`).join('')}
+</table><div class="sign"><span>વિષય શિક્ષકની સહી</span><span>આચાર્યની સહી</span></div></div><div class="credit">${words('ક્રિએટર ડૉ.એમ.આર.બારીયા મો.9624900996')}</div></section>`)).join(''):'<p>ધોરણ અને વિષય પસંદ કરો.</p>';
+  fit();
+}
+
+const MNUM=[6,7,8,9,10,11,12,1,2,3,4],WD=['રવિવાર','સોમવાર','મંગળવાર','બુધવાર','ગુરુવાર','શુક્રવાર','શનિવાર'],WS=['ર','સો','મં','બુ','ગુ','શુ','શ'];
+const ENM=['jun','jul','aug','sep','oct','nov','dec','jan','feb','mar','apr'];
+const FIXED=['08-15','10-02','12-25','01-26','01-14'];
+info.off=info.off||[];info.on=info.on||[];
+const yr=mi=>mi<7?2026:2027,iso=(y,m,d)=>`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`,dim=(y,m)=>new Date(y,m,0).getDate();
+function isHol(s){if(info.off.includes(s))return true;if(info.on.includes(s))return false;const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).getDay()===0||FIXED.includes(s.slice(5))}
+function setHol(s,hol){info.off=info.off.filter(x=>x!==s);info.on=info.on.filter(x=>x!==s);(hol?info.off:info.on).push(s);save('info',info)}
+const LANG=[["પ્રસ્તાવના, પૂર્વજ્ઞાન અને આદર્શ વાચન","વાર્તાલાપ, શિક્ષક દ્વારા આદર્શ વાચન","પાઠનું ઘરે વાચન"],["વિદ્યાર્થી વાચન અને અઘરા શબ્દો","વારાફરતી વાચન, શબ્દયાદી","શબ્દાર્થ લખવા"],["પાઠના પ્રથમ ભાગની સમજૂતી","પ્રશ્ન-ચર્ચા, ભાવગ્રહણ","મુખ્ય મુદ્દા લખવા"],["પાઠના બીજા ભાગની સમજૂતી","પ્રશ્ન-ચર્ચા, અભિનય/કથન","મુખ્ય મુદ્દા લખવા"],["પાઠના અંતિમ ભાગની સમજૂતી અને સારાંશ","જૂથચર્ચા, સારાંશ કથન","સારાંશ લખવો"],["પાઠ આધારિત પ્રશ્નોત્તર","મૌખિક અને લેખિત પ્રશ્નો","સ્વાધ્યાયના પ્રશ્નો"],["સ્વાધ્યાય: શબ્દભંડોળ (સમાનાર્થી, વિરુદ્ધાર્થી)","શબ્દકાર્ડ, જોડકાં","સ્વાધ્યાય પૂર્ણ કરવું"],["વ્યાકરણનો મુદ્દો (પાઠ આધારિત)","ઉદાહરણ દ્વારા સમજ, વાક્યરચના","વ્યાકરણ કસરત"],["લેખન પ્રવૃત્તિ (પાઠ આધારિત)","માર્ગદર્શિત લેખન","લેખન પૂર્ણ કરવું"],["શ્રવણ-કથન પ્રવૃત્તિ","સાંભળી કહેવું, સંવાદ","મૌખિક તૈયારી"],["પુનરાવર્તન","પ્રશ્નોત્તરી, રમત","પાઠનું પુનરાવર્તન"],["એકમ કસોટી","ટૂંકી લેખિત કસોટી","ખૂટતું કાર્ય પૂર્ણ"]];
+const MATH=[["પૂર્વજ્ઞાન અને નવી સંકલ્પનાનો પરિચય","ઉદાહરણો, ચર્ચા","ઉદાહરણો ઘરે ગણવા"],["સંકલ્પનાની સમજ (સાધનો/ચિત્ર દ્વારા)","પ્રત્યક્ષ સાધનો, ચિત્રો","પ્રશ્નો ૧ થી ૫"],["ઉદાહરણોનું નિરૂપણ","બોર્ડ કાર્ય, માર્ગદર્શિત અભ્યાસ","સ્વાધ્યાય ભાગ ૧"],["વિદ્યાર્થી દ્વારા અભ્યાસ","વ્યક્તિગત / જૂથ અભ્યાસ","સ્વાધ્યાય ભાગ ૨"],["પ્રક્રિયાનો વિસ્તાર","ઉદાહરણો, પ્રવૃત્તિ","સ્વાધ્યાય ભાગ ૩"],["શાબ્દિક ઉદાહરણો","રોજિંદા જીવનના દાખલા","શાબ્દિક દાખલા"],["ગણિત પ્રવૃત્તિ / રમત","જૂથ પ્રવૃત્તિ","ખૂટતું કાર્ય"],["સ્વાધ્યાય પૂર્ણ અને ભૂલ સુધારણા","મૌખિક / લેખિત તપાસ","સ્વાધ્યાય પૂર્ણ કરવું"],["પુનરાવર્તન","પ્રશ્નોત્તરી, કોયડા","પુનરાવર્તન"],["એકમ કસોટી","ટૂંકી કસોટી","ખૂટતું કાર્ય પૂર્ણ"]];
+const SCI=[["પ્રસ્તાવના, પૂર્વજ્ઞાન અને પ્રશ્નો","ચિત્ર/વાતચીત, પ્રશ્નો","પાઠનું વાચન"],["પાઠનું વાચન અને નવા શબ્દો","વારાફરતી વાચન","શબ્દો લખવા"],["પ્રથમ મુદ્દાની સમજૂતી","ચર્ચા, ચિત્ર/ચાર્ટ","નોંધ લખવી"],["બીજા મુદ્દાની સમજૂતી","પ્રવૃત્તિ / પ્રયોગ / નકશો","ચિત્ર / નોંધ"],["ત્રીજા મુદ્દાની સમજૂતી","જૂથ પ્રવૃત્તિ","મુદ્દા લખવા"],["સંકલ્પનાનું જીવન સાથે જોડાણ","ઉદાહરણ ચર્ચા","ઉદાહરણો શોધવા"],["સ્વાધ્યાય: પ્રશ્નોત્તર","મૌખિક અને લેખિત","સ્વાધ્યાય લખવો"],["પ્રોજેક્ટ / પ્રવૃત્તિ","પ્રોજેક્ટ કાર્ય","પ્રોજેક્ટ પૂર્ણ કરવો"],["પુનરાવર્તન","પ્રશ્નોત્તરી","પાઠનું પુનરાવર્તન"],["એકમ કસોટી","ટૂંકી કસોટી","ખૂટતું કાર્ય પૂર્ણ"]];
+const REV=[["પાઠોનું પુનરાવર્તન","પ્રશ્નોત્તરી, જૂથ પ્રવૃત્તિ","પુનરાવર્તન"],["નબળા મુદ્દાઓનું પુનઃશિક્ષણ","રમત, કાર્ડ પ્રવૃત્તિ","ખૂટતું કાર્ય"],["મૂલ્યાંકન","લેખિત / મૌખિક કસોટી","પરિણામ મુજબ સુધારણા"]];
+const BRG=[["પૂર્વજ્ઞાન ચકાસણી","મૌખિક પ્રશ્નો, રમત","ખૂટતું કાર્ય"],["બ્રીજ કોર્સ પ્રવૃત્તિ","જૂથ પ્રવૃત્તિ, કાર્ડ","પ્રવૃત્તિ પૂર્ણ કરવી"],["પાયાની ક્ષમતાનું દૃઢીકરણ","અભ્યાસ કાર્ય","પુનરાવર્તન"]];
+const ENR=[["પૂરક પ્રવૃત્તિ","જૂથ / પ્રોજેક્ટ કાર્ય","પ્રવૃત્તિ પૂર્ણ કરવી"],["પૂરક પ્રવૃત્તિ: રજૂઆત","રજૂઆત, ચર્ચા","મૌખિક તૈયારી"]];
+const EXTRA=["પૂરક અભ્યાસ અને પુનરાવર્તન","વ્યક્તિગત માર્ગદર્શન, પ્રશ્નોત્તરી","ખૂટતું કાર્ય પૂર્ણ કરવું"];
+const kindOf=s=>s==='ગણિત'?MATH:['ગુજરાતી','હિન્દી','અંગ્રેજી','સંસ્કૃત'].includes(s)?LANG:SCI;
+const lessonsOf=(std,s,mi)=>mi<0||mi>10?[]:[].concat(D[std]?.[s]?.[mi]??[]).map(x=>String(x).trim()).filter(x=>x&&x!=='—');
+function planMonth(std,s,mi,days){
+  const L=lessonsOf(std,s,mi);if(!L.length||!days.length)return [];
+  const prev=lessonsOf(std,s,mi-1),next=lessonsOf(std,s,mi+1),n=days.length;
+  const o=L.map(l=>({l,c:prev.includes(l),n:next.includes(l)}));
+  const w=o.map(x=>x.c&&x.n?.4:x.c?.5:x.n?.7:1),tot=w.reduce((a,b)=>a+b,0);
+  const q=w.map(x=>x*n/tot);let a=q.map((v,i)=>Math.max(Math.floor(v),n>=L.length?1:0));
+  const ord=q.map((v,i)=>[v-Math.floor(v),i]).sort((x,y)=>y[0]-x[0]).map(x=>x[1]);
+  let diff=n-a.reduce((x,y)=>x+y,0);
+  for(let g=0;diff>0&&g<2000;g++){a[ord[g%L.length]]++;diff--}
+  for(let g=0;diff<0&&g<2000;g++){const i=ord[L.length-1-(g%L.length)];if(a[i]>1){a[i]--;diff++}}
+  const rows=[];let di=0;
+  o.forEach((x,i)=>{
+    const k=a[i];if(!k)return;
+    const base=kindOf(s);
+    const T=/પુનરાવર્તન|पुनरावर्तन|Revision|સમગ્ર|સજ્જતા/.test(x.l)?REV:/બ્રીજ/.test(x.l)?BRG:/Enrichment/i.test(x.l)?ENR:base;
+    const N=T.length;let lo=0,hi=N-1;
+    if(T===base){if(x.c&&x.n){lo=Math.floor(N*.3);hi=Math.ceil(N*.7)-1}else if(x.c){lo=Math.floor(N*.4)}else if(x.n){hi=Math.ceil(N*.6)-1}}
+    hi=Math.max(hi,lo);const used=new Set();
+    for(let j=0;j<k;j++){
+      let idx=k>1?lo+Math.round(j*(hi-lo)/(k-1)):lo;
+      if(used.has(idx))idx=-1;else used.add(idx);
+      rows.push({d:days[di++],l:x.l,st:idx<0?EXTRA:T[idx]});
+    }
+  });
+  return rows;
+}
+function drawNb(){
+  const mi=+$('month').value,y=yr(mi),m=MNUM[mi],sel=chosen();
+  info.sel=sel.map(i=>i.dataset.std+'|'+i.value);info.month=mi;save('info',info);
+  let ch='',days=[];
+  for(let d=1;d<=dim(y,m);d++){const s=iso(y,m,d),hol=isHol(s),wd=new Date(y,m-1,d).getDay();ch+=`<button type="button" class="chip${hol?' h':''}" data-d="${s}">${d}<small>${WS[wd]}</small></button>`;if(!hol)days.push(s)}
+  $('chips').innerHTML=ch;
+  $('note').textContent=`${M[mi]} ${y}: કુલ ${days.length} શૈક્ષણિક દિવસ. કોઈ પણ ખાનામાં ટૅપ કરીને સુધારો કરી શકો છો. રજા બદલ્યા પછી હાથે કરેલા સુધારા ફરી તપાસી લો.`;
+  const colw=[40,95,190,260,230,180,67];
+  const pages=[];
+  sel.forEach(c=>{
+    const std=c.dataset.std,s=c.value,rows=planMonth(std,s,mi,days);
+    if(!rows.length){pages.push({std,s,rows:[],start:0});return}
+    for(let i=0;i<rows.length;i+=12)pages.push({std,s,rows:rows.slice(i,i+12),start:i});
+  });
+  $('wrap').innerHTML=sel.length?pages.map(pg=>`<section class="page">${WM()}<div class="in">
+<h1>${words($('school').value||'શાળાનું નામ')}</h1><h2>${words(`દૈનિક શિક્ષણ કાર્ય નોંધ — ધોરણ ${pg.std} — ${pg.s} — ${M[mi]} ${y}`)}</h2>
+<div class="info"><span>શિક્ષક: ${words($('name').value)}</span><span>હોદ્દો: ${words($('post').value)}</span><span>વર્ગ શિક્ષક: ${words($('cls').value)}</span></div>
+<table><colgroup>${colw.map(w=>`<col style="width:${w}px">`).join('')}</colgroup><tr><th>ક્રમ</th><th>તારીખ / વાર</th><th>પાઠ</th><th>આજનો મુદ્દો</th><th>પ્રવૃત્તિ / પદ્ધતિ</th><th>મૂલ્યાંકન / ગૃહકાર્ય</th><th>સહી</th></tr>
+${pg.rows.length?pg.rows.map((r,i)=>{const dt=new Date(r.d+'T00:00:00'),k=`nb|${pg.std}|${pg.s}|${r.d}|`;
+const cell=(c,v)=>`<td contenteditable data-k="${k+c}">${esc(edits[k+c]??v)}</td>`;
+return `<tr><td class="m">${pg.start+i+1}</td><td class="m">${dt.getDate()}/${m}<br>${WD[dt.getDay()]}</td>${cell('l',r.l)}${cell('p',r.st[0])}${cell('a',r.st[1])}${cell('h',r.st[2])}<td></td></tr>`}).join(''):`<tr><td colspan="7">આ માસ માટે આ વિષયના પાઠ આયોજનમાં નથી, અથવા બધા દિવસ રજા છે.</td></tr>`}
+</table><div class="sign"><span>વિષય શિક્ષકની સહી</span><span>આચાર્યની સહી</span></div></div><div class="credit">${words('ક્રિએટર ડૉ.એમ.આર.બારીયા મો.9624900996')}</div></section>`).join(''):'<p>ધોરણ અને વિષય પસંદ કરો.</p>';
+  fit();
+}
+function draw(){info.mode=$('mode').value;$('mode').value==='n'?drawNb():drawPlan()}
+function modeUi(){const n=$('mode').value==='n';$('termL').style.display=n?'none':'';$('monthL').style.display=n?'':'none';$('nbbox').style.display=n?'':'none'}
+$('chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;setHol(b.dataset.d,!isHol(b.dataset.d));draw()};
+$('addR').onclick=()=>{const a=$('r1').value,b=$('r2').value;if(!a||!b||a>b)return;const d=new Date(a+'T00:00:00'),e=new Date(b+'T00:00:00');for(;d<=e;d.setDate(d.getDate()+1))setHol(iso(d.getFullYear(),d.getMonth()+1,d.getDate()),true);draw()};
+$('rstR').onclick=()=>{info.off=[];info.on=[];save('info',info);draw()};
+function fit(){document.querySelectorAll('.page .in').forEach(el=>{el.style.zoom=1;const h=el.offsetHeight;if(h>730)el.style.zoom=730/h})}
+$('wrap').addEventListener('input',e=>{const k=e.target.dataset.k;if(k){edits[k]=e.target.innerText;save('edits',edits)}});
+$('wrap').addEventListener('focusout',fit);
+F.forEach(id=>{$(id).value=info[id]||'';$(id).oninput=()=>{info[id]=$(id).value;save('info',info);draw()}});
+if(lic)[['school',lic.s],['name',lic.t],['post',lic.d]].forEach(([id,v])=>{if(v){$(id).value=v;$(id).readOnly=true;$(id).classList.add('locked')}});
+// ---- 🏠 મારી વિગત (એક જ જગ્યાએથી) ----
+{
+const C = (() => { try { return JSON.parse(localStorage.getItem('common') || '{}') || {}; } catch(e) { return {}; } })();
+const e = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+[['school','school'],['name','teacher'],['post','desig'],['cls','cls']].forEach(([id, k]) => {
+  const el = document.getElementById(id); if (!el) return;
+  if (C[k]) el.value = C[k];
+  el.readOnly = true;
+  const lab = el.closest('label');
+  if (lab) lab.style.display = 'none';
+  else { el.style.display = 'none'; const l = document.querySelector(`label[for="${id}"]`); if (l) l.style.display = 'none'; }
+});
+document.querySelectorAll('.cf').forEach(x => x.style.display = 'none');
+
+const s = document.createElement('div'); s.className = 'cstrip';
+s.innerHTML = C.school
+  ? `🏫 <b>${e(C.school)}</b>${C.teacher ? ' · 👩‍🏫 ' + e(C.teacher) : ''}${C.desig ? ' (' + e(C.desig) + ')' : ''} &nbsp;<a href="./">✏️ વિગત બદલો</a>`
+  : `⚠️ પહેલાં <a href="./">🏠 મારી વિગત</a>માં શાળા અને શિક્ષકની વિગત ભરો, પછી અહીં બધું આપોઆપ આવશે.`;
+document.querySelector('main .no').prepend(s);
+}
+
+$('term').onchange=draw;$('subs').onchange=draw;$('mode').onchange=()=>{modeUi();draw()};$('month').onchange=draw;
+
+async function makePdf(){
+  const pages=[...document.querySelectorAll('.page')];
+  if(!pages.length)throw Error('ધોરણ અને વિષય પસંદ કરો');
+  await document.fonts.ready;
+  const pdf=new jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
+  for(let i=0;i<pages.length;i++){
+    const c=await html2canvas(pages[i],{scale:2,windowWidth:1200});
+    if(i)pdf.addPage();
+    pdf.addImage(c.toDataURL('image/jpeg',.92),'JPEG',0,0,297,210);
+  }
+  return pdf;
+}
+const fname=()=>$('mode').value==='n'?`nondh-pothi-${ENM[$('month').value]}.pdf`:`aayojan-dhoran-${stds().join('-')}.pdf`;
+async function run(fn){$('msg').textContent='PDF તૈયાર થાય છે…';try{await fn(await makePdf())}catch(e){$('msg').textContent='PDF બની નહીં. ઇન્ટરનેટ ચાલુ રાખી ફરી પ્રયાસ કરો. '+e.message}}
+$('pr').onclick=()=>chosen().length?window.print():$('msg').textContent='ધોરણ અને વિષય પસંદ કરો.';
+$('dl').onclick=()=>run(p=>{p.save(fname());$('msg').textContent='PDF ડાઉનલોડ શરૂ થયું.'});
+let ready=null;
+$('sh').onclick=async()=>{
+  if(ready){try{await navigator.share({files:[ready]});$('msg').textContent=''}catch(e){}ready=null;$('sh').textContent='WhatsApp પર શેર કરો';return}
+  run(p=>{
+    const file=new File([p.output('blob')],fname(),{type:'application/pdf'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){ready=file;$('sh').textContent='હવે શેર કરવા ફરી દબાવો';$('msg').textContent='PDF તૈયાર છે.'}
+    else{p.save(fname());$('msg').textContent='આ બ્રાઉઝરમાં સીધું શેર થતું નથી. PDF ડાઉનલોડ કરી છે, તેને WhatsApp માં Document તરીકે જોડો.'}
+  });
+};
+document.addEventListener('input',()=>{ready=null;$('sh').textContent='WhatsApp પર શેર કરો'});
+{const t=new Date().getMonth()+1,ix=MNUM.indexOf(t);$('month').value=info.month??(ix<0?0:ix)}
+$('mode').value=info.mode||'p';modeUi();subjects();draw();
+</script>
+</body>
+</html>
